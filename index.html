@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Rezm1t — розробка сайтів</title>
+<meta name="description" content="Портфоліо веброзробника. Адаптивні сайти для бізнесу та особистих проєктів.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#about" class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 32 14 4h10L10 32zm15 0L29 4h10L25 32z"/></svg>Rezm1t</a>
+<nav id="nav"><a href="#about" aria-current="location">Про мене</a><a href="#skills">Навички</a><a href="#projects">Роботи</a><a href="#team">Колеги</a><a href="#contact">Контакти</a></nav>
+<div class="tools"><button class="icon" id="theme" aria-label="Темна тема" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a8.5 8.5 0 0 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<a class="btn solid" href="#contact">Зв’язатися</a>
+<button class="icon" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="about">
+<div class="intro"><div class="status">Відкритий до нових проєктів</div>
+<h1>Створюю<br><em>сайти.</em></h1>
+<p>Привіт, я Роман, веброзробник. Створюю швидкі й адаптивні сайти для бізнесу та особистих проєктів.</p>
+<div class="actions"><a class="btn solid" href="#projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Мої роботи</a><a class="btn" href="#contact">Обговорити проєкт</a></div></div>
+<div class="art" aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i><img src="k.webp" alt="" width="1162" height="1200" fetchpriority="high"></div>
+</section>
+<section class="block split" id="skills"><h2>Чим займаюся<em>.</em></h2>
+<div><details open><summary><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Веброзробка</summary><p>Створюю лендинги та портфоліо. Продумую, як відвідувач знайде потрібну послугу, перегляне приклади й залишить заявку.</p></details>
+<details><summary><svg viewBox="0 0 24 24"><rect x="2" y="3" width="17" height="13" rx="2"/><path d="M5 20h7m-3-4v4"/><rect x="15" y="9" width="7" height="12" rx="1" fill="var(--paper)"/></svg>Адаптивна верстка</summary><p>Підлаштовую сітку, меню та розмір тексту під екрани телефонів, планшетів і комп’ютерів.</p></details>
+<details><summary><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-4 5-6"/></svg>Оптимізація швидкості</summary><p>Стискаю зображення й залишаю в коді лише те, що потрібно сторінці.</p></details>
+<h3 style="margin-top:32px">Технології</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div><h3 style="margin-top:30px">Інструменти</h3><div class="tags"><span>VS Code</span><span>Node.js</span><span>Git</span></div></div></section>
+<section class="block" id="projects"><h2>Мої роботи<em>.</em></h2>
+<article class="cards">
+<div class="cover" aria-hidden="true"><div class="tiles"><i>✦</i><i></i><i>●</i><i></i><i>✦</i><i></i><i>●</i><i></i></div></div>
+<div><span class="private"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Приватний проєкт</span><h3>Memory</h3><p>Гра на пам’ять. Гравець відкриває по дві картки й намагається знайти всі пари.</p><p>Працював над грою разом із Матвієм Щудлом. Він був капітаном команди, а я відповідав за підтримку.</p>
+<button id="play" class="btn solid"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>Зіграти в демо</button>
+<small>Окрема мінігра для портфоліо</small></div>
+</article></section>
+<section class="block split" id="team"><h2>Колеги<em>.</em></h2><article class="person"><span aria-hidden="true">МЩ</span><div><h3>Матвій Щудло</h3><p>Капітан команди Memory</p></div></article></section>
+<section class="block split" id="contact"><div><h2>Обговоримо<br>проєкт<em>?</em></h2><p>Опишіть ідею, бажані функції та терміни.</p><a class="telegram" href="https://t.me/consulta757" target="_blank" rel="noopener noreferrer">Telegram · @consulta757</a>
+<div class="faq">
+<details><summary>Скільки коштує сайт?</summary><p>Ціна залежить від кількості сторінок, дизайну й функцій. Для попередньої оцінки надішліть приклад сайту та короткий опис завдання.</p></details>
+<details><summary>Скільки часу це займе?</summary><p>Термін залежить від обсягу роботи й готовності матеріалів. Якщо маєте дату запуску, вкажіть її в заявці, щоб ми одразу обговорили, що встигнемо.</p></details>
+<details><summary>Що підготувати?</summary><p>Для початку достатньо описати, хто ваші клієнти та що вони мають зробити на сайті. Якщо вже є логотип, тексти або макет, додайте їх у чаті.</p></details>
+</div></div>
+<form>
+<fieldset><legend>Що вам потрібно?</legend>
+<label><input type="radio" name="kind" value="Лендинг"><span>Лендинг</span></label>
+<label><input type="radio" name="kind" value="Портфоліо"><span>Портфоліо</span></label>
+<label><input type="radio" name="kind" value="Оновлення сайту"><span>Оновлення сайту</span></label>
+<label><input type="radio" name="kind" value="Потрібна порада" checked><span>Потрібна порада</span></label>
+</fieldset><label>Ваше ім’я<input name="client" autocomplete="name" required maxlength="70" pattern=".*\S.*" placeholder="Як до вас звертатися?"></label>
+<label>Про проєкт<textarea name="brief" required maxlength="1500" rows="3" placeholder="Наприклад, потрібна сторінка для студії з галереєю робіт і записом через Telegram."></textarea></label>
+<label>Бажаний термін <small>Необов’язково</small><input name="deadline" placeholder="Наприклад, до кінця місяця" maxlength="90"></label>
+<button class="btn solid">Відкрити в Telegram</button>
+<p>Відкриється чат із готовою заявкою. Перевірте текст і натисніть «Надіслати» в Telegram.</p>
+<div id="backup" hidden><label>Якщо текст не з’явився в чаті, скопіюйте його звідси<textarea id="copy" readonly rows="5"></textarea></label><button type="button" class="btn" id="manual">Скопіювати текст</button><p role="status" id="result"></p></div>
+</form></section></main>
+<footer class="wrap"><span>© <span id="year"></span> Rezm1t</span><a href="#about">Нагору</a></footer>
+<dialog aria-labelledby="demoTitle">
+<div class="row"><h2 id="demoTitle">Memory<em>.</em></h2><button class="icon" id="closeGame" aria-label="Закрити демо">×</button></div>
+<p>Відкривайте по дві картки. Знайдіть чотири пари за якомога меншу кількість ходів.</p>
+<div id="board" role="group" aria-label="Ігрове поле"></div>
+<div class="row"><strong id="score" role="status"></strong><button id="restart" class="btn">Нова гра</button></div>
+<p id="best"></p>
+</dialog>
+</body></html>
