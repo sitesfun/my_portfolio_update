@@ -13,10 +13,12 @@ theme.onclick=()=>{
 function toggle(open){
  nav.classList.toggle('open',open)
  menu.setAttribute('aria-expanded',open)
+ if(open)nav.firstElementChild.focus()
 }
 document.addEventListener('click',e=>toggle(menu.contains(e.target)&&!nav.classList.contains('open')))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
-const blocks=[...document.querySelectorAll('section')]
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))toggle(false)})
+const blocks=[...nav.querySelectorAll('a')].map(link=>$(link.hash))
 function active(){
  let i=blocks.findLastIndex(el=>el.getBoundingClientRect().top<innerHeight*.35)
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=blocks.length-1
@@ -31,14 +33,37 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 blocks.slice(1).forEach(el=>observer.observe(el))
 $('#year').textContent=new Date().getFullYear()
 const form=$('form'),copy=$('#copy'),result=$('#result')
-form.oninput=()=>{$('#backup').hidden=true;result.textContent='';form.elements.brief.setCustomValidity('')}
+const {client,brief,kind,deadline,budget}=form.elements
+const defaults=brief.placeholder
+const suggestions={
+ 'Лендинг':'Що пропонуєте та яку дію має виконати відвідувач?',
+ 'Портфоліо':'Які роботи хочете показати й хто ваші клієнти?',
+ 'Оновлення сайту':'Вкажіть посилання на сайт і опишіть потрібні зміни.'
+}
+function update(){
+ $('#backup').hidden=true
+ $('#send').removeAttribute('href')
+ result.textContent=''
+ brief.setCustomValidity('')
+ brief.placeholder=suggestions[kind.value]||defaults
+ $('#count').textContent=brief.value.length+' / '+brief.maxLength
+}
+form.oninput=update
+document.querySelectorAll('[data-kind]').forEach(link=>link.addEventListener('click',()=>{
+ kind.value=link.dataset.kind
+ update()
+}))
 form.onsubmit=e=>{
  e.preventDefault()
- const {client,brief,kind,deadline}=form.elements
  if(!brief.value.trim()){brief.setCustomValidity('Опишіть проєкт');brief.reportValidity();return}
- copy.value='Привіт, Романе! Мене звати '+client.value.trim()+'. Хочу обговорити проєкт.\n'+kind.value+'\n\n'+brief.value.trim()+(deadline.value.trim()?'\nБажаний термін — '+deadline.value.trim():'')
+ copy.value=['Привіт, Романе! Мене звати '+client.value.trim()+'.','Запит — '+kind.value,brief.value.trim(),budget.value.trim()&&'Бюджет — '+budget.value.trim(),deadline.value.trim()&&'Бажаний термін — '+deadline.value.trim()].filter(Boolean).join('\n')
+ const link='https://t.me/consulta757?text='+encodeURIComponent(copy.value)
+ const long=link.length>2000
+ $('#send').href=long?'https://t.me/consulta757':link
+ $('#hint').textContent=long?'Заявка довга. Скопіюйте текст, відкрийте чат і вставте його вручну.':'У чаті з @consulta757 натисніть «Надіслати». Якщо текст не з’явився, скопіюйте його вручну.'
  $('#backup').hidden=false
- window.open('https://t.me/consulta757?text='+encodeURIComponent(copy.value),'_blank','noopener,noreferrer')
+ copy.focus({preventScroll:true})
+ $('#backup').scrollIntoView({block:'nearest'})
 }
 $('#manual').onclick=async()=>{
  try{await navigator.clipboard.writeText(copy.value);result.textContent='Текст скопійовано.'}
@@ -104,7 +129,7 @@ function start(){
   board.append(b)
  })
 }
-$('#play').onclick=()=>{start();dialog.showModal()}
+if($('#play'))$('#play').onclick=()=>{start();dialog.showModal()}
 $('#closeGame').onclick=()=>dialog.close()
 dialog.onclose=()=>clearTimeout(wait)
 $('#restart').onclick=()=>{start();board.firstChild.focus()}
