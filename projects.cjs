@@ -15,7 +15,7 @@ function card(p){
  let action=''
  if(p.demo)action='<button id="play" class="btn solid">Зіграти в демо</button><small>Окрема мінігра для портфоліо</small>'
  else if(p.service)action='<a class="btn solid project-link" href="#contact" data-kind="'+esc(p.service)+'">Хочу схожий сайт</a>'
- else if(p.url&&new URL(p.url).protocol==='https:')action='<a class="btn solid project-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Переглянути сайт</a>'
+ else if(p.url&&(/^\.\/[a-z0-9-]+\/$/.test(p.url)||new URL(p.url).protocol==='https:'))action='<a class="btn solid project-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Переглянути сайт</a>'
  const row=(name,value)=>'<dt>'+name+'</dt><dd>'+esc(value)+'</dd>'
  return '<article class="cards">'+cover(p)+'<div><span class="private">'+esc(p.type)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p>'+
  '<details class="case"><summary>Детальніше<span class="sr"> про '+esc(p.title)+'</span></summary><dl>'+row('Завдання',p.goal)+row('Рішення',p.solution)+row('Участь у проєкті',p.role)+(p.tags?.length?row('Технології',p.tags.join(' · ')):'')+'</dl></details>'+action+'</div></article>'
